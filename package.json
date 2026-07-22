@@ -1,0 +1,35 @@
+{
+  "name": "shh",
+  "private": true,
+  "version": "0.1.0",
+  "description": "shh — an open-source, multichain privacy layer: shielded UTXO + compliant Privacy Pools on one Groth16 core (EVM L3 on Base, SVM on Solana)",
+  "packageManager": "pnpm@10.19.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "circuits:compile": "pnpm --filter @shh/circuits compile",
+    "circuits:setup": "pnpm --filter @shh/circuits setup",
+    "circuits:test": "pnpm --filter @shh/circuits test",
+    "contracts:build": "pnpm --filter @shh/contracts build",
+    "contracts:test": "pnpm --filter @shh/contracts test",
+    "sdk:build": "pnpm --filter @privashh/sdk build",
+    "setup": "pnpm circuits:compile && pnpm circuits:setup && pnpm --filter @privashh/sdk build && pnpm --filter @shh/contracts build",
+    "dev": "node scripts/dev.mjs",
+    "deploy:local": "pnpm --filter @shh/contracts deploy:local",
+    "copy:artifacts": "node scripts/copy-artifacts.mjs",
+    "build": "pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test",
+    "format": "prettier --write \"**/*.{ts,js,json,md,sol}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "prettier-plugin-solidity": "^1.4.1",
+    "typescript": "5.4.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "typescript": "5.4.5"
+    }
+  }
+}
